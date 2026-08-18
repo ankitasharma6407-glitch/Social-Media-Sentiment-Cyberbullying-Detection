@@ -3,4 +3,8 @@ __pycache__/
 .pytest_cache/
 *.db
 tempCodeRunnerFile.py
-.env
+.envbullying_dataset.csv
+dataset4.csv
+bullying_dataset.csv
+dataset4.csv
+dataset5.csv
