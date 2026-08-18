@@ -1,0 +1,71 @@
+text,sentiment,bullying
+"I love this app",positive,no
+"This is amazing",positive,no
+"I hate this",negative,no
+"You are stupid",negative,yes
+"You are useless",negative,yes
+"I feel great",positive,no
+"This is bad",negative,no
+"You idiot",negative,yes
+"I am happy",positive,no
+"This is okay",neutral,no
+"I will hurt you",negative,yes
+"This product is excellent",positive,no
+"Best day ever!",positive,no
+"I'm so sad right now",negative,no
+"You deserve this pain",negative,yes
+"Stop being so annoying",negative,yes
+"I absolutely love it",positive,no
+"This is wonderful",positive,no
+"Terrible experience",negative,no
+"You're pathetic",negative,yes
+"Is it a paid internship?",neutral,no
+"Sir please help me",neutral,no
+"Can anyone share link?",neutral,no
+"Bhai kaise kare?",neutral,no
+"Plz guide me",neutral,no
+"Sir form work nahi kar raha",negative,no
+"Kya ye free hai?",neutral,no
+"How to apply for this?",neutral,no
+"Website not working properly",negative,no
+"I am confused what to choose",neutral,no
+"You are such an idiot",negative,yes
+"Go kill yourself",negative,yes
+"You're disgusting",negative,yes
+"I hate you",negative,yes
+"You should die",negative,yes
+"Shut up idiot",negative,yes
+"I hope you suffer",negative,yes
+"You're a loser",negative,yes
+"You are worthless",negative,yes
+"Nobody likes you",negative,yes
+"Great work",positive,no
+"Highly recommend this",positive,no
+"Very helpful video",positive,no
+"Thanks for sharing",positive,no
+"Awesome explanation",positive,no
+"Good effort",positive,no
+"Nice tutorial",positive,no
+"Very informative",positive,no
+"Loved this content",positive,no
+"Excellent teaching",positive,no
+"Go away",neutral,no
+"Stop bothering me",neutral,no
+"Leave me alone",neutral,no
+"I'm not interested",neutral,no
+"This is not useful",negative,no
+"Waste of time",negative,no
+"Not worth it",negative,no
+"Very disappointing",negative,no
+"I don't like this",negative,no
+"Poor quality",negative,no
+"Bhai ye kya bakwas hai",negative,yes
+"Ye bilkul bekaar hai",negative,yes
+"Samajh nahi aaya",neutral,no
+"Thoda aur explain karo",neutral,no
+"Video acha hai",positive,no
+"Mujhe samajh aa gaya",positive,no
+"Bahut badhiya",positive,no
+"Ye galat hai",negative,no
+"Time waste ho gaya",negative,no
+"Kuch useful nahi tha",negative,no

@@ -1,0 +1,37 @@
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a href="/" class="nav-title-link" style="text-decoration: none;">
+                <h1 class="nav-title">🔍 Social Media Analyzer</h1>
+            </a>
+        </div>
+        <div class="nav-right">
+            <button id="themeToggle" class="theme-btn">🌙 Dark</button>
+            {% if current_user.is_logged_in %}
+                <a href="/profile" class="user-profile-link">👤 {{ current_user.username }}</a>
+                <a href="/logout" class="btn btn-danger">Logout</a>
+            {% else %}
+                <a href="/login" class="btn btn-primary">Login</a>
+                <a href="/register" class="btn btn-success">Register</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Theme toggle
+    const theme = localStorage.getItem('theme') || 'light';
+    if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('themeToggle').textContent = '☀️ Light';
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        document.getElementById('themeToggle').textContent = newTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    });
+</script>

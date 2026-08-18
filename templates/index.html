@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Sentiment Analysis & Cyberbullying Detector - Pro Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-left">
+            <h1 class="nav-title">🔍 Social Media Analyzer</h1>
+        </div>
+        <div class="nav-right">
+            <button id="themeToggle" class="theme-btn">🌙 Dark</button>
+            {% if current_user.is_logged_in %}
+                <a href="/profile" class="user-profile-link">👤 {{ current_user.username }}</a>
+                <a href="/logout" class="btn btn-danger">Logout</a>
+            {% else %}
+                <a href="/login" class="btn btn-primary">Login</a>
+                <a href="/register" class="btn btn-success">Register</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h2 class="hero-title">Social Media Sentiment Analysis & Cyberbullying Detector</h2>
+        <p class="hero-subtitle">Analyze sentiment, detect cyberbullying, and extract insights from text, PDF, and YouTube comments</p>
+        
+        {% if not current_user.is_logged_in %}
+        <div class="hero-banner">
+            💡 <strong>Save your analyses!</strong> 
+            <a href="/login">Login</a> or <a href="/register">Register</a> now
+        </div>
+        {% endif %}
+
+        <a href="/history" class="btn btn-primary btn-lg">
+            📊 View Analysis History
+        </a>
+    </div>
+</section>
+
+<!-- Main Content -->
+<div class="container">
+    <!-- Analysis Cards Grid -->
+    <div class="cards-grid">
+        
+        <!-- Text Analysis Card -->
+        <div class="analysis-card">
+            <div class="card-icon">📝</div>
+            <h3>Text Analysis</h3>
+            <p>Analyze any text for sentiment analysis and cyberbullying detection</p>
+            <form action="/analyze" method="post" class="card-form">
+                <input type="text" name="text" class="card-input" placeholder="Enter your text here..." required>
+                <button type="submit" class="btn btn-block btn-primary">Analyze Text</button>
+            </form>
+        </div>
+
+        <!-- PDF Upload Card -->
+        <div class="analysis-card">
+            <div class="card-icon">📄</div>
+            <h3>PDF Analysis</h3>
+            <p>Upload a PDF file to extract and analyze its content</p>
+            <form action="/upload" method="post" enctype="multipart/form-data" class="card-form">
+                <div class="file-input-wrapper">
+                    <input type="file" id="pdfInput" name="file" class="file-input" accept=".pdf,application/pdf" required>
+                    <label for="pdfInput" class="file-input-label">📁 Choose PDF file</label>
+                </div>
+                <button type="submit" class="btn btn-block btn-primary">Upload & Analyze</button>
+            </form>
+        </div>
+
+        <!-- YouTube Analysis Card -->
+        <div class="analysis-card">
+            <div class="card-icon">▶️</div>
+            <h3>YouTube Analysis</h3>
+            <p>Analyze comments from YouTube videos in real-time</p>
+            <form action="/youtube" method="post" class="card-form">
+                <input type="text" name="url" class="card-input" placeholder="Paste YouTube video link..." required>
+                <button type="submit" class="btn btn-block btn-primary">Analyze Comments</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2>Why Choose Us?</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <span class="feature-icon">⚡</span>
+                <h4>Lightning Fast</h4>
+                <p>Get instant analysis results powered by AI</p>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">🔒</span>
+                <h4>Secure & Private</h4>
+                <p>Your data is encrypted and protected</p>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">📈</span>
+                <h4>Smart Analytics</h4>
+                <p>Advanced ML models for accurate detection</p>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">💾</span>
+                <h4>Save History</h4>
+                <p>Keep track of all your analyses</p>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">📊</span>
+                <h4>Beautiful Charts</h4>
+                <p>Visualize sentiment distribution instantly</p>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">📥</span>
+                <h4>Export Reports</h4>
+                <p>Download results as PDF or CSV</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>&copy; 2026 AI Social Media Analyzer. All rights reserved.</p>
+</footer>
+
+<script>
+    const themeToggle = document.getElementById('themeToggle');
+    const currentTheme = localStorage.getItem('theme') || 'light';
+
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    themeToggle.textContent = currentTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+
+    themeToggle.addEventListener('click', () => {
+        let theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+        themeToggle.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    });
+
+    // PDF file input - show filename when selected
+    const pdfInput = document.getElementById('pdfInput');
+    if (pdfInput) {
+        pdfInput.addEventListener('change', function() {
+            const label = this.nextElementSibling;
+            if (this.files && this.files[0]) {
+                label.textContent = '✓ ' + this.files[0].name;
+                label.style.color = '#10b981';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
